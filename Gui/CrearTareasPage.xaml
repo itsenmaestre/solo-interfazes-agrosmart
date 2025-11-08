@@ -1,0 +1,777 @@
+﻿<Page x:Class="Gui.CrearTareasPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Gui"
+      mc:Ignorable="d" 
+      d:DesignHeight="680" d:DesignWidth="840"
+      Title="CrearTareasPage"
+      Background="Transparent">
+
+    <Page.Resources>
+        <!-- Estilo para botones principales -->
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="Background" Value="#2F5233"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4A7C59"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#1F3A23"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para botones secundarios -->
+        <Style TargetType="Button" x:Key="SecondaryButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#2F5233"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#2F5233"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E8F5E9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para TextBox -->
+        <Style TargetType="TextBox" x:Key="ModernTextBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2F5233"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="12,10"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4A7C59"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para ComboBox -->
+        <Style TargetType="ComboBox" x:Key="ModernComboBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2F5233"/>
+        </Style>
+
+        <!-- Estilo para DatePicker -->
+        <Style TargetType="DatePicker" x:Key="ModernDatePicker">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#2F5233"/>
+        </Style>
+
+        <!-- Estilo para CheckBox -->
+        <Style TargetType="CheckBox" x:Key="ModernCheckBox">
+            <Setter Property="Foreground" Value="#2F5233"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="30,25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,25">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="✅" FontSize="32" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Gestión de Tareas" 
+                               FontSize="28" 
+                               FontWeight="Bold" 
+                               Foreground="#2F5233"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="Crea y programa tareas para los cultivos del sistema" 
+                           FontSize="14" 
+                           Foreground="#6B7280"
+                           Margin="44,0,0,0"/>
+            </StackPanel>
+
+            <!-- Formulario de Registro -->
+            <Border Grid.Row="1" 
+                    Background="White" 
+                    CornerRadius="12" 
+                    Padding="25"
+                    Margin="0,0,0,20">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="1" BlurRadius="15" Opacity="0.08"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Título del formulario -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Background="#E8F5E9" 
+                                CornerRadius="8" 
+                                Padding="8"
+                                Margin="0,0,12,0">
+                            <TextBlock Text="➕" FontSize="18"/>
+                        </Border>
+                        <TextBlock Text="Crear Nueva Tarea" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#2F5233"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Sección 1: Información Básica -->
+                    <Border Grid.Row="1" 
+                            Background="#F9FAFB" 
+                            CornerRadius="8" 
+                            Padding="20"
+                            Margin="0,0,0,15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <!-- Título -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Información básica -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Insumos -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Programación -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- ✅ Nueva fila para botones -->
+                            </Grid.RowDefinitions>
+
+                            <!-- Título de sección -->
+                            <TextBlock Grid.Row="0" 
+                                       Grid.ColumnSpan="3"
+                                       Text="📋 Información Básica" 
+                                       FontSize="15" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2F5233"
+                                       Margin="0,0,0,15"/>
+
+                            <!-- Fila 1 -->
+                            <StackPanel Grid.Column="0" Grid.Row="2">
+                                <TextBlock Text="Título de la Tarea *" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtTitulo" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         ToolTip="Ingrese un título descriptivo"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Grid.Row="2">
+                                <TextBlock Text="Cultivo Asociado *" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <ComboBox x:Name="cmbCultivo" 
+                                          Style="{StaticResource ModernComboBox}"
+                                          DisplayMemberPath="Nombre"
+                                          ToolTip="RB-40: Toda tarea pertenece a un cultivo"/>
+                            </StackPanel>
+
+                            <!-- Fila 2 -->
+                            <StackPanel Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="3">
+                                <TextBlock Text="Descripción de la Tarea *" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtDescripcion" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         Height="80"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Sección 2: Insumos Necesarios -->
+                    <Border Grid.Row="2" 
+                            Background="#F9FAFB" 
+                            CornerRadius="8" 
+                            Padding="20"
+                            Margin="0,0,0,15">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Título de sección -->
+                            <TextBlock Grid.Row="0" 
+                                       Text="📦 Insumos Necesarios (DETALLE_TAREA)" 
+                                       FontSize="15" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2F5233"
+                                       Margin="0,0,0,15"/>
+
+                            <!-- Agregar insumo -->
+                            <Grid Grid.Row="1" Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="cmbInsumo" 
+                                          Grid.Column="0"
+                                          Style="{StaticResource ModernComboBox}"
+                                          DisplayMemberPath="Nombre"
+                                          ToolTip="RB-60: Seleccione el insumo a usar"/>
+
+                                <TextBox x:Name="txtCantidadInsumo" 
+                                         Grid.Column="2"
+                                         Style="{StaticResource ModernTextBox}"
+                                         Text="0"
+                                         ToolTip="RB-61: Cantidad mayor que 0 para CONSUMIBLE"/>
+
+                                <Button x:Name="btnAgregarInsumo" 
+                                        Grid.Column="4"
+                                        Content="➕ Agregar"
+                                        Style="{StaticResource SecondaryButton}"
+                                        Click="BtnAgregarInsumo_Click"
+                                        Padding="15,10"/>
+                            </Grid>
+
+                            <!-- Lista de insumos agregados -->
+                            <DataGrid x:Name="dgInsumosDetalle" 
+                                      Grid.Row="2"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      CanUserAddRows="False"
+                                      Height="150"
+                                      GridLinesVisibility="None"
+                                      HeadersVisibility="Column"
+                                      Background="White"
+                                      BorderThickness="1.5"
+                                      BorderBrush="#E0E0E0"
+                                      RowHeight="40"
+                                      FontSize="13">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#F5F7F6"/>
+                                        <Setter Property="Foreground" Value="#2F5233"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="FontSize" Value="12"/>
+                                        <Setter Property="Padding" Value="10,8"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Insumo" Binding="{Binding NombreInsumo}" Width="*"/>
+                                    <DataGridTextColumn Header="Tipo" Binding="{Binding TipoInsumo}" Width="120"/>
+                                    <DataGridTextColumn Header="Cantidad" Binding="{Binding CantidadUsada}" Width="100"/>
+                                    <DataGridTextColumn Header="Stock Disponible" Binding="{Binding StockDisponible}" Width="130"/>
+                                    <DataGridTemplateColumn Header="Acción" Width="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Button Content="🗑️ Quitar" 
+                                                        Tag="{Binding}"
+                                                        Click="BtnQuitarInsumo_Click"
+                                                        Background="#E74C3C" 
+                                                        Foreground="White"
+                                                        BorderThickness="0"
+                                                        Padding="8,4"
+                                                        FontSize="11"
+                                                        Cursor="Hand">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}" 
+                                                                    CornerRadius="4"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Sección 3: Programación -->
+                    <Border Grid.Row="3" 
+                            Background="#F9FAFB" 
+                            CornerRadius="8" 
+                            Padding="20"
+                            Margin="0,0,0,15">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="15"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="15"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="15"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Título de sección -->
+                            <TextBlock Grid.Row="0" 
+                                       Grid.ColumnSpan="5"
+                                       Text="📅 Programación y Estado" 
+                                       FontSize="15" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2F5233"
+                                       Margin="0,0,0,15"/>
+
+                            <!-- Fila 1 -->
+                            <StackPanel Grid.Column="0" Grid.Row="2">
+                                <TextBlock Text="Fecha Programada *" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <DatePicker x:Name="dpFechaProgramada" 
+                                            Style="{StaticResource ModernDatePicker}"
+                                            ToolTip="RB-45: No puede ser anterior a hoy"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Grid.Row="2">
+                                <TextBlock Text="Prioridad" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <ComboBox x:Name="cmbPrioridad" 
+                                          Style="{StaticResource ModernComboBox}">
+                                    <ComboBoxItem Content="BAJA"/>
+                                    <ComboBoxItem Content="MEDIA" IsSelected="True"/>
+                                    <ComboBoxItem Content="ALTA"/>
+                                    <ComboBoxItem Content="URGENTE"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="4" Grid.Row="2">
+                                <TextBlock Text="Estado Inicial" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <ComboBox x:Name="cmbEstado" 
+                                          Style="{StaticResource ModernComboBox}"
+                                          ToolTip="RB-41: Estados permitidos">
+                                    <ComboBoxItem Content="PENDIENTE" IsSelected="True"/>
+                                    <ComboBoxItem Content="EN_PROGRESO"/>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <!-- Fila 2: Recurrencia -->
+                            <Border Grid.Row="4" 
+                                    Grid.ColumnSpan="5"
+                                    Background="White"
+                                    CornerRadius="8"
+                                    Padding="15"
+                                    BorderBrush="#E0E0E0"
+                                    BorderThickness="1.5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox x:Name="chkEsRecurrente" 
+                                              Grid.Column="0"
+                                              Content="🔄 Tarea Recurrente" 
+                                              Style="{StaticResource ModernCheckBox}"
+                                              Checked="ChkEsRecurrente_Checked"
+                                              Unchecked="ChkEsRecurrente_Unchecked"
+                                              ToolTip="RB-43: Si es recurrente, debe especificar frecuencia"/>
+
+                                    <StackPanel Grid.Column="1" 
+                                                x:Name="pnlRecurrencia"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Right"
+                                                Visibility="Collapsed">
+                                        <TextBlock Text="Repetir cada:" 
+                                                   FontSize="13"
+                                                   Foreground="#2F5233"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,10,0"/>
+                                        <TextBox x:Name="txtFrecuenciaDias" 
+                                                 Width="80"
+                                                 Style="{StaticResource ModernTextBox}"
+                                                 Text="7"
+                                                 ToolTip="RB-43: Debe ser mayor que 0"/>
+                                        <TextBlock Text="días" 
+                                                   FontSize="13"
+                                                   Foreground="#2F5233"
+                                                   VerticalAlignment="Center"
+                                                   Margin="10,0,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Fila 3: Notas adicionales -->
+                            <StackPanel Grid.Column="0" Grid.Row="6" Grid.ColumnSpan="5">
+                                <TextBlock Text="📝 Notas Adicionales" 
+                                           FontSize="13" 
+                                           FontWeight="Medium" 
+                                           Foreground="#2F5233"
+                                           Margin="0,0,0,6"/>
+                                <TextBox x:Name="txtNotas" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         Height="60"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         ToolTip="Instrucciones especiales, materiales necesarios, etc."/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Botones de acción -->
+                    <StackPanel Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="0,15,25,0"
+            Grid.Row="0"
+            Grid.ColumnSpan="3">
+                        <Button x:Name="btnLimpiar"
+            Content="🔄 Limpiar"
+            Style="{StaticResource SecondaryButton}"
+            Click="BtnLimpiar_Click"
+            FontSize="14"
+            Padding="14,8"
+            Margin="0,0,12,0"
+            Width="110"
+            Height="38"/>
+                        <Button x:Name="btnGuardar"
+            Content="💾 Crear Tarea"
+            Style="{StaticResource PrimaryButton}"
+            Click="BtnGuardar_Click"
+            FontSize="14"
+            Padding="14,8"
+            Width="130"
+            Height="38"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Lista de Tareas -->
+            <Border Grid.Row="2" 
+                    Background="White" 
+                    CornerRadius="12" 
+                    Padding="25">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="1" BlurRadius="15" Opacity="0.08"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Nueva fila para botones -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Header de la lista -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                        <Border Background="#E8F5E9" 
+                                CornerRadius="8" 
+                                Padding="8"
+                                Margin="0,0,12,0">
+                            <TextBlock Text="📋" FontSize="18"/>
+                        </Border>
+                        <TextBlock Text="Tareas Programadas" 
+                                   FontSize="18" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#2F5233"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Filtros -->
+                    <Grid Grid.Row="1" Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" 
+                                BorderBrush="#E0E0E0"
+                                BorderThickness="1.5"
+                                CornerRadius="8"
+                                Background="White">
+                            <Grid>
+                                <TextBlock Text="🔍 Buscar tarea..." 
+                                           FontSize="14"
+                                           Foreground="#9CA3AF"
+                                           IsHitTestVisible="False"
+                                           Margin="20,12,0,0"
+                                           x:Name="txtBuscarPlaceholder"
+                                           VerticalAlignment="Center"/>
+                                <TextBox x:Name="txtBuscar" 
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="12,10"
+                                         FontSize="14"
+                                         Foreground="#2F5233"
+                                         TextChanged="TxtBuscar_TextChanged"
+                                         GotFocus="TxtBuscar_GotFocus"
+                                         LostFocus="TxtBuscar_LostFocus"/>
+                            </Grid>
+                        </Border>
+
+                        <ComboBox x:Name="cmbFiltroCultivo" 
+                                  Grid.Column="2"
+                                  Style="{StaticResource ModernComboBox}"
+                                  SelectionChanged="CmbFiltro_SelectionChanged">
+                            <ComboBoxItem Content="Todos los cultivos" IsSelected="True"/>
+                        </ComboBox>
+
+                        <ComboBox x:Name="cmbFiltroEstado" 
+                                  Grid.Column="4"
+                                  Style="{StaticResource ModernComboBox}"
+                                  SelectionChanged="CmbFiltro_SelectionChanged">
+                            <ComboBoxItem Content="Todos los estados" IsSelected="True"/>
+                            <ComboBoxItem Content="PENDIENTE"/>
+                            <ComboBoxItem Content="EN_PROGRESO"/>
+                            <ComboBoxItem Content="COMPLETADA"/>
+                            <ComboBoxItem Content="CANCELADA"/>
+                        </ComboBox>
+                    </Grid>
+
+                    <!-- DataGrid -->
+                    <DataGrid x:Name="dgTareas" 
+                              Grid.Row="2"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              SelectionMode="Single"
+                              GridLinesVisibility="None"
+                              HeadersVisibility="Column"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              RowHeight="55"
+                              FontSize="13">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#F5F7F6"/>
+                                <Setter Property="Foreground" Value="#2F5233"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="FontSize" Value="13"/>
+                                <Setter Property="Padding" Value="12,10"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                <Setter Property="BorderBrush" Value="#E8F5E9"/>
+                            </Style>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F9FAFB"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E8F5E9"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Padding" Value="12,0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Border Padding="{TemplateBinding Padding}" 
+                                                    Background="{TemplateBinding Background}">
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.Resources>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Título" Binding="{Binding Titulo}" Width="*" MinWidth="180"/>
+                            <DataGridTextColumn Header="Cultivo" Binding="{Binding CultivoNombre}" Width="150"/>
+                            <DataGridTextColumn Header="Fecha" Binding="{Binding FechaProgramada, StringFormat=dd/MM/yyyy}" Width="100"/>
+                            <DataGridTextColumn Header="Prioridad" Binding="{Binding Prioridad}" Width="100"/>
+
+                            <DataGridTemplateColumn Header="Estado" Width="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="4" 
+                                                Padding="8,4"
+                                                Background="{Binding EstadoBrush}">
+                                            <TextBlock Text="{Binding Estado}" 
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="White"
+                                                       HorizontalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Recurrente" Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding EsRecurrenteTexto}" 
+                                                   FontSize="12"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Acciones" Width="250">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="👁️ Ver" 
+                                                    Tag="{Binding}"
+                                                    Click="BtnVer_Click"
+                                                    Background="#3498DB" 
+                                                    Foreground="White"
+                                                    BorderThickness="0"
+                                                    Padding="10,6"
+                                                    Margin="0,0,5,0"
+                                                    Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" 
+                                                                CornerRadius="6"
+                                                                Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Content="✏️ Editar" 
+                                                    Tag="{Binding}"
+                                                    Click="BtnEditar_Click"
+                                                    Background="#4A7C59" 
+                                                    Foreground="White"
+                                                    BorderThickness="0"
+                                                    Padding="10,6"
+                                                    Margin="0,0,5,0"
+                                                    Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" 
+                                                                CornerRadius="6"
+                                                                Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                            <Button Content="❌ Cancelar" 
+                                                    Tag="{Binding}"
+                                                    Click="BtnCancelar_Click"
+                                                    Background="#E74C3C" 
+                                                    Foreground="White"
+                                                    BorderThickness="0"
+                                                    Padding="10,6"
+                                                    Cursor="Hand">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{TemplateBinding Background}" 
+                                                                CornerRadius="6"
+                                                                Padding="{TemplateBinding Padding}">
+                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

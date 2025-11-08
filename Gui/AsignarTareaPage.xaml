@@ -1,0 +1,646 @@
+﻿    <Page x:Class="Gui.AsignarEmpleadosPage"
+          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+          xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+          xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+          xmlns:local="clr-namespace:Gui"
+          mc:Ignorable="d" 
+          d:DesignHeight="680" d:DesignWidth="840"
+          Title="AsignarEmpleadosPage"
+          Background="Transparent">
+
+        <Page.Resources>
+            <!-- Estilo para botones principales -->
+            <Style TargetType="Button" x:Key="PrimaryButton">
+                <Setter Property="Background" Value="#2F5233"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="20,12"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#4A7C59"/>
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Background" Value="#1F3A23"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Estilo para botones secundarios -->
+            <Style TargetType="Button" x:Key="SecondaryButton">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#2F5233"/>
+                <Setter Property="FontWeight" Value="Medium"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="16,10"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderBrush" Value="#2F5233"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#E8F5E9"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Estilo para TextBox -->
+            <Style TargetType="TextBox" x:Key="ModernTextBox">
+                <Setter Property="Padding" Value="12,10"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#2F5233"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TextBox">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <ScrollViewer x:Name="PART_ContentHost" Margin="12,10"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsFocused" Value="True">
+                        <Setter Property="BorderBrush" Value="#4A7C59"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Estilo para ComboBox -->
+            <Style TargetType="ComboBox" x:Key="ModernComboBox">
+                <Setter Property="Padding" Value="12,10"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="BorderBrush" Value="#E0E0E0"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#2F5233"/>
+            </Style>
+        </Page.Resources>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="30,25">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,25">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="👥" FontSize="32" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Asignar Empleados a Tareas" 
+                                   FontSize="28" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2F5233"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="RB-50: Solo ADMINISTRADOR puede asignar tareas a empleados" 
+                               FontSize="14" 
+                               Foreground="#6B7280"
+                               Margin="44,0,0,0"/>
+                </StackPanel>
+
+                <!-- Formulario de Asignación -->
+                <Border Grid.Row="1" 
+                        Background="White" 
+                        CornerRadius="12" 
+                        Padding="25"
+                        Margin="0,0,0,20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="1" BlurRadius="15" Opacity="0.08"/>
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Título del formulario -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Background="#E8F5E9" 
+                                    CornerRadius="8" 
+                                    Padding="8"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="➕" FontSize="18"/>
+                            </Border>
+                            <TextBlock Text="Nueva Asignación" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2F5233"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Campos del formulario -->
+                        <Grid Grid.Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Sección: Seleccionar Tarea -->
+                            <Border Grid.Row="0" 
+                                    Background="#F9FAFB" 
+                                    CornerRadius="8" 
+                                    Padding="20">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="15"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0"
+                                               Text="📋 1. Seleccionar Tarea" 
+                                               FontSize="15" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#2F5233"/>
+
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="15"/>
+                                            <ColumnDefinition Width="200"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Tarea a Asignar *" 
+                                                       FontSize="13" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#2F5233"
+                                                       Margin="0,0,0,6"/>
+                                            <ComboBox x:Name="cmbTarea" 
+                                                      Style="{StaticResource ModernComboBox}"
+                                                      DisplayMemberPath="TituloCompleto"
+                                                      ToolTip="RB-51: Seleccione la tarea a asignar"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Estado Inicial" 
+                                                       FontSize="13" 
+                                                       FontWeight="Medium" 
+                                                       Foreground="#2F5233"
+                                                       Margin="0,0,0,6"/>
+                                            <ComboBox x:Name="cmbEstadoAsignacion" 
+                                                      Style="{StaticResource ModernComboBox}"
+                                                      ToolTip="RB-52: Estados de ASIGNACION_TAREA">
+                                                <ComboBoxItem Content="ASIGNADA" IsSelected="True"/>
+                                                <ComboBoxItem Content="EN_PROGRESO"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+
+                            <!-- Sección: Buscar y Seleccionar Empleado -->
+                            <Border Grid.Row="2" 
+                                    Background="#F9FAFB" 
+                                    CornerRadius="8" 
+                                    Padding="20">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="15"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="15"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0"
+                                               Text="👤 2. Buscar y Seleccionar Empleado" 
+                                               FontSize="15" 
+                                               FontWeight="SemiBold" 
+                                               Foreground="#2F5233"/>
+
+                                    <!-- Búsqueda de empleados -->
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="15"/>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="15"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" 
+                                                BorderBrush="#E0E0E0"
+                                                BorderThickness="1.5"
+                                                CornerRadius="8"
+                                                Background="White">
+                                            <Grid>
+                                                <TextBlock Text="🔍 Buscar por ID, nombre o apellido..." 
+                                                           FontSize="14"
+                                                           Foreground="#9CA3AF"
+                                                           IsHitTestVisible="False"
+                                                           Margin="20,12,0,0"
+                                                           x:Name="txtBuscarEmpleadoPlaceholder"
+                                                           VerticalAlignment="Center"/>
+                                                <TextBox x:Name="txtBuscarEmpleado" 
+                                                         Background="Transparent"
+                                                         BorderThickness="0"
+                                                         Padding="12,10"
+                                                         FontSize="14"
+                                                         Foreground="#2F5233"
+                                                         TextChanged="TxtBuscarEmpleado_TextChanged"
+                                                         GotFocus="TxtBuscarEmpleado_GotFocus"
+                                                         LostFocus="TxtBuscarEmpleado_LostFocus"
+                                                         ToolTip="Buscar por cédula, nombre o apellido"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <ComboBox x:Name="cmbFiltroEstadoEmpleado" 
+                                                  Grid.Column="2"
+                                                  Style="{StaticResource ModernComboBox}"
+                                                  SelectionChanged="CmbFiltroEstadoEmpleado_SelectionChanged">
+                                            <ComboBoxItem Content="Todos" IsSelected="True"/>
+                                            <ComboBoxItem Content="Activos"/>
+                                            <ComboBoxItem Content="Inactivos"/>
+                                        </ComboBox>
+
+                                        <Button x:Name="btnBuscar" 
+                                                Grid.Column="4"
+                                                Content="🔍 Buscar"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Click="BtnBuscar_Click"
+                                                Padding="15,10"/>
+                                    </Grid>
+
+                                    <!-- DataGrid de empleados -->
+                                    <DataGrid x:Name="dgEmpleados" 
+                                              Grid.Row="4"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              CanUserAddRows="False"
+                                              CanUserDeleteRows="False"
+                                              SelectionMode="Single"
+                                              GridLinesVisibility="None"
+                                              HeadersVisibility="Column"
+                                              Background="White"
+                                              BorderThickness="1.5"
+                                              BorderBrush="#E0E0E0"
+                                              RowHeight="50"
+                                              Height="250"
+                                              FontSize="13">
+                                        <DataGrid.Resources>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="#F5F7F6"/>
+                                                <Setter Property="Foreground" Value="#2F5233"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                <Setter Property="FontSize" Value="13"/>
+                                                <Setter Property="Padding" Value="12,10"/>
+                                                <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                                <Setter Property="BorderBrush" Value="#E8F5E9"/>
+                                            </Style>
+                                            <Style TargetType="DataGridRow">
+                                                <Setter Property="Background" Value="White"/>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#F9FAFB"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter Property="Background" Value="#E8F5E9"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                            <Style TargetType="DataGridCell">
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="Padding" Value="12,0"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="DataGridCell">
+                                                            <Border Padding="{TemplateBinding Padding}" 
+                                                                    Background="{TemplateBinding Background}">
+                                                                <ContentPresenter VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </DataGrid.Resources>
+
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding IdUsuario}" Width="70"/>
+                                            <DataGridTextColumn Header="Cédula" Binding="{Binding Cedula}" Width="120"/>
+                                            <DataGridTextColumn Header="Nombre Completo" Binding="{Binding NombreCompleto}" Width="*" MinWidth="200"/>
+                                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                                            <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="120"/>
+
+                                            <DataGridTemplateColumn Header="Estado" Width="100">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Border CornerRadius="4" 
+                                                                Padding="8,4"
+                                                                Background="{Binding EstadoBrush}">
+                                                            <TextBlock Text="{Binding EstadoTexto}" 
+                                                                       FontSize="11"
+                                                                       FontWeight="SemiBold"
+                                                                       Foreground="White"
+                                                                       HorizontalAlignment="Center"/>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+
+                                            <DataGridTemplateColumn Header="Seleccionar" Width="120">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Button Content="✅ Seleccionar" 
+                                                                Tag="{Binding}"
+                                                                Click="BtnSeleccionarEmpleado_Click"
+                                                                Background="#4A7C59" 
+                                                                Foreground="White"
+                                                                BorderThickness="0"
+                                                                Padding="10,6"
+                                                                FontSize="11"
+                                                                Cursor="Hand">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="{TemplateBinding Background}" 
+                                                                            CornerRadius="6"
+                                                                            Padding="{TemplateBinding Padding}">
+                                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- Botones de acción -->
+                        <StackPanel Grid.Row="2" 
+                                    Orientation="Horizontal" 
+                                    HorizontalAlignment="Right"
+                                    Margin="0,20,0,0">
+                            <TextBlock x:Name="txtEmpleadoSeleccionado"
+                                       Text="Ningún empleado seleccionado"
+                                       FontSize="13"
+                                       Foreground="#6B7280"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,20,0"/>
+
+                            <Button x:Name="btnLimpiar" 
+                                    Content="🔄 Limpiar" 
+                                    Style="{StaticResource SecondaryButton}"
+                                    Click="BtnLimpiar_Click"
+                                    Margin="0,0,10,0"/>
+                            <Button x:Name="btnAsignar" 
+                                    Content="💾 Asignar Tarea" 
+                                    Style="{StaticResource PrimaryButton}"
+                                    Click="BtnAsignar_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Lista de Asignaciones -->
+                <Border Grid.Row="2" 
+                        Background="White" 
+                        CornerRadius="12" 
+                        Padding="25">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#000000" Direction="270" ShadowDepth="1" BlurRadius="15" Opacity="0.08"/>
+                    </Border.Effect>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header de la lista -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Background="#E8F5E9" 
+                                    CornerRadius="8" 
+                                    Padding="8"
+                                    Margin="0,0,12,0">
+                                <TextBlock Text="📋" FontSize="18"/>
+                            </Border>
+                            <TextBlock Text="Asignaciones Activas" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2F5233"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Filtros -->
+                        <Grid Grid.Row="1" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    BorderBrush="#E0E0E0"
+                                    BorderThickness="1.5"
+                                    CornerRadius="8"
+                                    Background="White">
+                                <Grid>
+                                    <TextBlock Text="🔍 Buscar asignación..." 
+                                               FontSize="14"
+                                               Foreground="#9CA3AF"
+                                               IsHitTestVisible="False"
+                                               Margin="20,12,0,0"
+                                               x:Name="txtBuscarAsignacionPlaceholder"
+                                               VerticalAlignment="Center"/>
+                                    <TextBox x:Name="txtBuscarAsignacion" 
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Padding="12,10"
+                                             FontSize="14"
+                                             Foreground="#2F5233"
+                                             TextChanged="TxtBuscarAsignacion_TextChanged"
+                                             GotFocus="TxtBuscarAsignacion_GotFocus"
+                                             LostFocus="TxtBuscarAsignacion_LostFocus"/>
+                                </Grid>
+                            </Border>
+
+                            <ComboBox x:Name="cmbFiltroTareaAsignacion" 
+                                      Grid.Column="2"
+                                      Style="{StaticResource ModernComboBox}"
+                                      SelectionChanged="CmbFiltroAsignacion_SelectionChanged">
+                                <ComboBoxItem Content="Todas las tareas" IsSelected="True"/>
+                            </ComboBox>
+
+                            <ComboBox x:Name="cmbFiltroEstadoAsignacion" 
+                                      Grid.Column="4"
+                                      Style="{StaticResource ModernComboBox}"
+                                      SelectionChanged="CmbFiltroAsignacion_SelectionChanged">
+                                <ComboBoxItem Content="Todos los estados" IsSelected="True"/>
+                                <ComboBoxItem Content="ASIGNADA"/>
+                                <ComboBoxItem Content="EN_PROGRESO"/>
+                                <ComboBoxItem Content="HECHA"/>
+                                <ComboBoxItem Content="CANCELADA"/>
+                            </ComboBox>
+                        </Grid>
+
+                        <!-- DataGrid de asignaciones -->
+                        <DataGrid x:Name="dgAsignaciones" 
+                                  Grid.Row="2"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  SelectionMode="Single"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  Background="Transparent"
+                                  BorderThickness="0"
+                                  RowHeight="55"
+                                  FontSize="13">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#F5F7F6"/>
+                                    <Setter Property="Foreground" Value="#2F5233"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="FontSize" Value="13"/>
+                                    <Setter Property="Padding" Value="12,10"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                                    <Setter Property="BorderBrush" Value="#E8F5E9"/>
+                                </Style>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="Background" Value="White"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#F9FAFB"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter Property="Background" Value="#E8F5E9"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="DataGridCell">
+                                                <Border Padding="{TemplateBinding Padding}" 
+                                                        Background="{TemplateBinding Background}">
+                                                    <ContentPresenter VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </DataGrid.Resources>
+
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tarea" Binding="{Binding TituloTarea}" Width="*" MinWidth="180"/>
+                                <DataGridTextColumn Header="Empleado" Binding="{Binding NombreEmpleado}" Width="200"/>
+                                <DataGridTextColumn Header="Fecha Asignación" Binding="{Binding FechaAsignacion, StringFormat='dd/MM/yyyy HH:mm'}" Width="150"/>
+                                <DataGridTextColumn Header="Horas Trabajadas" Binding="{Binding HorasTrabajadas}" Width="130"/>
+
+                                <DataGridTemplateColumn Header="Estado" Width="130">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="4" 
+                                                    Padding="8,4"
+                                                    Background="{Binding EstadoBrush}">
+                                                <TextBlock Text="{Binding Estado}" 
+                                                           FontSize="11"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="White"
+                                                           HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+
+                                <DataGridTemplateColumn Header="Acciones" Width="200">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Button Content="👁️ Ver" 
+                                                        Tag="{Binding}"
+                                                        Click="BtnVerAsignacion_Click"
+                                                        Background="#3498DB" 
+                                                        Foreground="White"
+                                                        BorderThickness="0"
+                                                        Padding="10,6"
+                                                        Margin="0,0,5,0"
+                                                        FontSize="11"
+                                                        Cursor="Hand">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}" 
+                                                                    CornerRadius="6"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                                <Button Content="❌ Cancelar" 
+                                                        Tag="{Binding}"
+                                                        Click="BtnCancelarAsignacion_Click"
+                                                        Background="#E74C3C" 
+                                                        Foreground="White"
+                                                        BorderThickness="0"
+                                                        Padding="10,6"
+                                                        FontSize="11"
+                                                        Cursor="Hand"
+                                                        ToolTip="RB-53: Solo ADMIN puede cancelar">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border Background="{TemplateBinding Background}" 
+                                                                    CornerRadius="6"
+                                                                    Padding="{TemplateBinding Padding}">
+                                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>
